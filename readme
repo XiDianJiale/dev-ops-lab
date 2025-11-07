@@ -1,0 +1,14 @@
+本联系项目的涉及：docker打包使用 fastapi软件使用
+
+知识补充：
+1.Web API (Web Application Programming Interface)实现了program和program之间的交互，与此对应的人机交互两大方式：命令行界面 (CLI - Command Line Interface)；图形用户界面 (GUI - Graphical User Interface)
+
+2.docker是比conda更彻底的环境隔离打包的方式，甚至独立到 操作系统
+
+学习重点问题思考：
+关于“魔法”： FastAPI 看起来如此简洁，甚至有些“神奇”。当我只给函数参数加上类型提示（如 item_id: int），它怎么就知道如果我输入了非整数就要报错？这种自动的数据验证和转换，“魔法”的背后究竟是什么机制在工作？（提示：探索 Pydantic 的角色）
+关于“文档”： 我一行文档都没写，为什么 /docs 那个漂亮的交互式页面就凭空出现了？它从哪里获取的信息来生成这个页面的？如果我给函数的参数加上描述性的注释，文档会发生什么变化？（提示：了解 OpenAPI 和 Swagger UI 标准）
+关于“异步”(async/await)： 官方文档的例子几乎都在函数前加了 async。async def 和普通的 def 究竟有什么核心区别？如果我在一个普通的 def 端点里执行一个耗时操作（比如 import time; time.sleep(5)），然后再在 async def 端点里做同样的事，服务器在处理多个请求时表现会有什么不同？（提示：这是理解现代网络框架高性能的关键）
+关于“数据流”： 一个用户的HTTP请求，从进入uvicorn服务器开始，到最终收到返回的JSON数据，它在FastAPI内部经历了一趟怎样的旅程？路径是如何被匹配的？Pydantic模型是在哪个环节介入的？数据又是如何被序列化成JSON字符串的？
+关于“依赖注入”： Depends 这个功能看起来很强大。它仅仅是为了代码复用吗？还是解决了更深层次的问题？如果多个不同的端点都需要访问数据库或者验证用户身份，Depends 如何让这个过程变得更优雅、更易于测试？
+
